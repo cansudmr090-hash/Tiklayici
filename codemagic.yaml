@@ -1,0 +1,14 @@
+workflows:
+  apk:
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Derle
+        script: |
+          curl -sLO https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -qo gradle-8.7-bin.zip
+          unzip -qo YaziTiklayici.zip
+          ./gradle-8.7/bin/gradle -p YaziTiklayici assembleDebug
+    artifacts:
+      - YaziTiklayici/app/build/outputs/apk/debug/*.apk
